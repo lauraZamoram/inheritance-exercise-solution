@@ -7,14 +7,14 @@ public class Company {
 
     public Company(Employee[] employees) {
         if(employees == null || employees.length ==0 ){
-            throw new UnsupportedOperationException("ypu must add at least 1 employee");
+            throw new IllegalArgumentException();
         }
         this.employees = employees;
     }
 
     public void giveEverybodyBonus(BigDecimal companyBonus) {
         if (companyBonus.compareTo(BigDecimal.ZERO) <= 0){
-            throw new UnsupportedOperationException("bonus must be greater than 0 ");
+            throw new IllegalArgumentException();
         }
         for (Employee employee : employees) {
             employee.setBonus(companyBonus);

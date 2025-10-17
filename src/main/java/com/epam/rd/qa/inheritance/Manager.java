@@ -8,7 +8,7 @@ public class Manager extends Employee {
     public Manager(String name, BigDecimal salary, int clientAmount) {
         super(name, salary);
         if (clientAmount <= 0) {
-            throw new UnsupportedOperationException("client amount must be greater than 0 ");
+            throw new IllegalArgumentException();
         }
         this.clientAmount = clientAmount;
     }
@@ -16,7 +16,7 @@ public class Manager extends Employee {
     @Override
     public void setBonus(BigDecimal bonus) {
         if (bonus.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new UnsupportedOperationException("bonus must be greater than 0 ");
+            throw new IllegalArgumentException();
         }
         if (clientAmount > 100 && clientAmount <= 150) {
             super.setBonus(bonus.add(new BigDecimal("500")));

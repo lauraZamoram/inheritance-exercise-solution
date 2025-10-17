@@ -8,7 +8,7 @@ public class SalesPerson extends Employee {
     public SalesPerson(String name, BigDecimal salary, int percent) {
         super(name, salary);
         if (percent <= 0) {
-            throw new UnsupportedOperationException("percenet must be greater than 0 ");
+            throw new IllegalArgumentException();
         }
         this.percent = percent;
     }
@@ -17,7 +17,7 @@ public class SalesPerson extends Employee {
     public void setBonus(BigDecimal bonus) {
         //BigDecimal two = new BigDecimal(2);
         if (bonus.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new UnsupportedOperationException("bonus must be greater than 0 ");
+            throw new IllegalArgumentException();
         }
         if (percent > 100 && percent <= 200) {
             super.setBonus(bonus.multiply(new BigDecimal(2)));

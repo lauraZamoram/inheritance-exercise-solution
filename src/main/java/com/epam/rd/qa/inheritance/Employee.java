@@ -11,7 +11,7 @@ public class Employee {
     public Employee(String name, BigDecimal salary) {
         // name not empty and salary greater than 0 
         if (name == null || salary.compareTo(BigDecimal.ZERO) <= 0){
-            throw new UnsupportedOperationException("name shuld not be empty and salary must be greater than 0 ");
+            throw new IllegalArgumentException();
         }
         this.name = name;
         this.salary = salary;
@@ -20,7 +20,7 @@ public class Employee {
     public void setBonus(BigDecimal bonus) {
         // bonus greater than 0
         if (bonus.compareTo(BigDecimal.ZERO) <= 0){
-            throw new UnsupportedOperationException("bonus must be greater than 0 ");
+            throw new IllegalArgumentException();
         }
         this.bonus = bonus;
     }
